@@ -1,0 +1,4 @@
+split,sample_count,positive_fraction
+train,1080,0.29074074074074074
+validation,360,0.28888888888888886
+test,360,0.28888888888888886

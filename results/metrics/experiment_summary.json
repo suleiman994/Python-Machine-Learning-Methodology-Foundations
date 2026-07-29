@@ -1,0 +1,90 @@
+{
+  "series": "Machine Learning and Artificial Intelligence Methods",
+  "phase": 1,
+  "topic": "Machine-learning methodology foundations",
+  "classification_dataset": {
+    "name": "Robotic Safety Event Classification",
+    "samples": 1800,
+    "features_before_encoding": 12,
+    "positive_class_fraction": 0.29
+  },
+  "regression_dataset": {
+    "name": "Robot Energy Consumption Regression",
+    "samples": 1400,
+    "features_before_encoding": 9
+  },
+  "classification_test_metrics": {
+    "accuracy": 0.8416666666666667,
+    "balanced_accuracy": 0.8344350961538461,
+    "precision": 0.6910569105691057,
+    "recall": 0.8173076923076923,
+    "f1": 0.748898678414097,
+    "roc_auc": 0.9175180288461539
+  },
+  "regression_test_metrics": {
+    "rmse": 22.44692697761946,
+    "mae": 16.53953714181764,
+    "r2": 0.9806080437837518
+  },
+  "classification_cross_validation_mean": {
+    "train_balanced_accuracy": 0.8205612533498551,
+    "validation_balanced_accuracy": 0.8136085299504415,
+    "train_f1": 0.7263426464834006,
+    "validation_f1": 0.7176721577654321,
+    "train_roc_auc": 0.9026204047688313,
+    "validation_roc_auc": 0.8963219108556884
+  },
+  "regression_cross_validation_mean": {
+    "train_rmse": 23.334951931434837,
+    "validation_rmse": 23.542488199494365,
+    "train_r2": 0.9794355871254903,
+    "validation_r2": 0.9788856926594376
+  },
+  "best_classification_configuration": {
+    "class_weight": "balanced",
+    "regularization_c": 0.1,
+    "accuracy": 0.8194444444444444,
+    "balanced_accuracy": 0.8302283653846154,
+    "precision": 0.6402877697841727,
+    "recall": 0.8557692307692307,
+    "f1": 0.7325102880658436,
+    "roc_auc": 0.89111328125
+  },
+  "best_regression_configuration": {
+    "alpha": 10.0,
+    "rmse": 24.274163578279175,
+    "mae": 16.80350869247666,
+    "r2": 0.9782359401289414
+  },
+  "leakage_comparison": [
+    {
+      "case": "Valid features",
+      "accuracy": 0.8083333333333333,
+      "balanced_accuracy": 0.8052884615384616,
+      "precision": 0.6335877862595419,
+      "recall": 0.7980769230769231,
+      "f1": 0.7063829787234043,
+      "roc_auc": 0.9076397235576924
+    },
+    {
+      "case": "Target leakage feature",
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    }
+  ],
+  "important_notes": [
+    "Problem formulation and target definition come before algorithm selection.",
+    "Training data fits the model, validation data supports model selection, and test data is reserved for final unbiased evaluation.",
+    "Preprocessing is placed inside a pipeline so every cross-validation fold fits its transformations only on training data.",
+    "Stratified splitting preserves class proportions for imbalanced classification.",
+    "Accuracy alone can be misleading when classes are imbalanced; balanced accuracy, recall, precision, F1, ROC AUC, and the confusion matrix provide complementary views.",
+    "Cross-validation estimates variability across different training and validation partitions.",
+    "A learning curve helps distinguish high bias, high variance, and insufficient data.",
+    "Target leakage can produce unrealistic near-perfect results that fail after deployment.",
+    "Deployment requires monitoring for data drift, concept drift, latency, fairness, and safety."
+  ]
+}
